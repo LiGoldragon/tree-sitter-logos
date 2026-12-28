@@ -3,6 +3,10 @@
 Tree-sitter grammar and editor highlighting support for authored Ethos
 `.ethos` files.
 
+Logos is the new name of the language: a `.logos` file, and a fence tagged
+`logos`, are read by the same grammar. The grammar keeps the name `ethos`, and
+the scope `source.ethos`.
+
 The grammar reads Ethos as ethos-zero does: a protos structure whose meaning
 comes from position. It names the structural forms and leaves the meaning to
 position, so the sweet form, the canonical form, every root, and the `Type`

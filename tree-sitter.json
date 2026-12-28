@@ -5,14 +5,14 @@
       "camelcase": "Ethos",
       "scope": "source.ethos",
       "path": ".",
-      "file-types": ["ethos"],
+      "file-types": ["ethos", "logos"],
       "highlights": ["queries/highlights.scm"],
       "locals": ["queries/locals.scm"],
-      "injection-regex": "ethos"
+      "injection-regex": "ethos|logos"
     }
   ],
   "metadata": {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "license": "MIT",
     "description": "Tree-sitter grammar and editor highlighting support for authored Ethos files",
     "authors": [

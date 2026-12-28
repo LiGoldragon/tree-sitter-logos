@@ -40,7 +40,7 @@
         {
           default = pkgs.stdenv.mkDerivation {
             pname = "tree-sitter-ethos";
-            version = "0.3.0";
+            version = "0.3.1";
             src = ./.;
 
             nativeBuildInputs = [
@@ -58,7 +58,10 @@
               export HOME="$TMPDIR"
               export TREE_SITTER_WASI_SDK_PATH="${wasiSdk}"
               tree-sitter generate
+              # The same highlight test, as a file of the new name of the language.
+              cp test/highlight/signal.ethos test/highlight/signal.logos
               tree-sitter test
+              rm test/highlight/signal.logos
               find test/fixtures ${ethos-zero}/fixtures ${ethos-zero}/*.ethos \
                   -name '*.ethos' -print0 \
                 | xargs -0 -n1 tree-sitter parse --quiet \

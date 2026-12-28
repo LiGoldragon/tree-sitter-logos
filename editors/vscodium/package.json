@@ -2,7 +2,7 @@
   "name": "ethos-language-vscodium",
   "displayName": "Ethos Language",
   "description": "Language registration and theme defaults for tree-sitter Ethos highlighting in VSCodium.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "LiGoldragon",
   "engines": {
     "vscode": "^1.90.0"
@@ -13,8 +13,8 @@
     "languages": [
       {
         "id": "ethos",
-        "aliases": ["Ethos", "ethos"],
-        "extensions": [".ethos"],
+        "aliases": ["Ethos", "ethos", "Logos", "logos"],
+        "extensions": [".ethos", ".logos"],
         "configuration": "./language-configuration.json"
       }
     ],

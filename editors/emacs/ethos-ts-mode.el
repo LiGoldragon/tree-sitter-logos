@@ -81,7 +81,7 @@
     (treesit-major-mode-setup)))
 
 ;;;###autoload
-(add-to-list 'auto-mode-alist '("\\.ethos\\'" . ethos-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.\\(?:ethos\\|logos\\)\\'" . ethos-ts-mode))
 
 (provide 'ethos-ts-mode)
 
