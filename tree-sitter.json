@@ -1,27 +1,27 @@
 {
   "grammars": [
     {
-      "name": "ethos",
-      "camelcase": "Ethos",
-      "scope": "source.ethos",
+      "name": "logos",
+      "camelcase": "Logos",
+      "scope": "source.logos",
       "path": ".",
-      "file-types": ["ethos", "logos"],
+      "file-types": ["logos"],
       "highlights": ["queries/highlights.scm"],
       "locals": ["queries/locals.scm"],
-      "injection-regex": "ethos|logos"
+      "injection-regex": "logos"
     }
   ],
   "metadata": {
-    "version": "0.3.1",
+    "version": "0.4.0",
     "license": "MIT",
-    "description": "Tree-sitter grammar and editor highlighting support for authored Ethos files",
+    "description": "Tree-sitter grammar and editor highlighting support for authored Logos files",
     "authors": [
       {
         "name": "LiGoldragon"
       }
     ],
     "links": {
-      "repository": "https://github.com/LiGoldragon/tree-sitter-ethos"
+      "repository": "https://github.com/LiGoldragon/tree-sitter-logos"
     }
   },
   "bindings": {

@@ -124,6 +124,42 @@ Opaque content
       separator: (separator)
       body: (meaning))))
 
+=====================
+Imports from a crate
+=====================
+
+[ :flow_logos:message:Type
+  Nested.:external:sub:Vector<String> ]
+
+---
+
+(source_file
+  (bracketed
+    (rooted
+      separator: (separator)
+      body: (headed
+        head: (symbol)
+        separator: (separator)
+        body: (headed
+          head: (symbol)
+          separator: (separator)
+          body: (symbol))))
+    (headed
+      head: (symbol)
+      separator: (separator)
+      body: (rooted
+        separator: (separator)
+        body: (headed
+          head: (symbol)
+          separator: (separator)
+          body: (headed
+            head: (symbol)
+            separator: (separator)
+            body: (applied
+              head: (symbol)
+              constraints: (constraints
+                (symbol)))))))))
+
 ===================
 Unclosed guillemets
 :error

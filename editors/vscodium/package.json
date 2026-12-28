@@ -1,8 +1,8 @@
 {
-  "name": "ethos-language-vscodium",
-  "displayName": "Ethos Language",
-  "description": "Language registration and theme defaults for tree-sitter Ethos highlighting in VSCodium.",
-  "version": "0.3.1",
+  "name": "logos-language-vscodium",
+  "displayName": "Logos Language",
+  "description": "Language registration and theme defaults for tree-sitter Logos highlighting in VSCodium.",
+  "version": "0.4.0",
   "publisher": "LiGoldragon",
   "engines": {
     "vscode": "^1.90.0"
@@ -12,33 +12,33 @@
   "contributes": {
     "languages": [
       {
-        "id": "ethos",
-        "aliases": ["Ethos", "ethos", "Logos", "logos"],
-        "extensions": [".ethos", ".logos"],
+        "id": "logos",
+        "aliases": ["Logos", "logos"],
+        "extensions": [".logos"],
         "configuration": "./language-configuration.json"
       }
     ],
     "configurationDefaults": {
-      "[ethos]": {
+      "[logos]": {
         "editor.semanticHighlighting.enabled": true
       },
       "editor.semanticTokenColorCustomizations": {
         "enabled": true,
         "rules": {
-          "*.ethos:type": {
+          "*.logos:type": {
             "foreground": "#4EC9B0",
             "fontStyle": "bold"
           },
-          "*.ethos:namespace": {
+          "*.logos:namespace": {
             "foreground": "#9CDCFE",
             "fontStyle": "bold"
           },
-          "*.ethos:property": "#D7BA7D",
-          "*.ethos:function": "#DCDCAA",
-          "*.ethos:keyword": "#C586C0",
-          "*.ethos:string": "#CE9178",
-          "*.ethos:comment": "#6A9955",
-          "*.ethos:operator": "#D4D4D4"
+          "*.logos:property": "#D7BA7D",
+          "*.logos:function": "#DCDCAA",
+          "*.logos:keyword": "#C586C0",
+          "*.logos:string": "#CE9178",
+          "*.logos:comment": "#6A9955",
+          "*.logos:operator": "#D4D4D4"
         }
       }
     }

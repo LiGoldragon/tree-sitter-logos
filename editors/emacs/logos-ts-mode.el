@@ -1,52 +1,52 @@
-;;; ethos-ts-mode.el --- Tree-sitter mode for Ethos -*- lexical-binding: t; -*-
+;;; logos-ts-mode.el --- Tree-sitter mode for Logos -*- lexical-binding: t; -*-
 
 ;; Package-Requires: ((emacs "29.1"))
 
 ;;; Commentary:
 
-;; Tree-sitter-backed major mode for authored Ethos files.
+;; Tree-sitter-backed major mode for authored Logos files.
 
 ;;; Code:
 
 (require 'treesit)
 
-(defgroup ethos-ts nil
-  "Tree-sitter support for Ethos files."
+(defgroup logos-ts nil
+  "Tree-sitter support for Logos files."
   :group 'languages)
 
-(defface ethos-ts-declaration-face
+(defface logos-ts-declaration-face
   '((t :inherit font-lock-type-face :weight bold :foreground "#4EC9B0"))
-  "Face for the head of an Ethos declaration, variant, or kind."
-  :group 'ethos-ts)
+  "Face for the head of a Logos declaration, variant, or kind."
+  :group 'logos-ts)
 
-(defcustom ethos-ts-language-source
-  '(ethos "https://github.com/LiGoldragon/tree-sitter-ethos")
-  "Tree-sitter grammar source for Ethos."
+(defcustom logos-ts-language-source
+  '(logos "https://github.com/LiGoldragon/tree-sitter-logos")
+  "Tree-sitter grammar source for Logos."
   :type '(repeat sexp)
-  :group 'ethos-ts)
+  :group 'logos-ts)
 
-(defvar ethos-ts-mode--font-lock-settings
+(defvar logos-ts-mode--font-lock-settings
   (treesit-font-lock-rules
-   :language 'ethos
+   :language 'logos
    :feature 'comment
    '((comment) @font-lock-comment-face)
 
-   :language 'ethos
+   :language 'logos
    :feature 'literal
    '((string) @font-lock-string-face
      (meaning) @font-lock-doc-face)
 
-   :language 'ethos
+   :language 'logos
    :feature 'root
    '(((source_file (symbol) @font-lock-keyword-face)
       (:match "^\\(Library\\|Signal\\|Sema\\|Type\\)$" @font-lock-keyword-face)))
 
-   :language 'ethos
+   :language 'logos
    :feature 'import
    '((headed head: (symbol) @font-lock-constant-face
              separator: (separator ":")))
 
-   :language 'ethos
+   :language 'logos
    :feature 'declaration
    '(((headed head: (symbol) @font-lock-function-name-face)
       (:match "^[a-z_]" @font-lock-function-name-face))
@@ -54,26 +54,26 @@
       (:match "^\\(String\\|Integer\\|Decimal\\|Boolean\\|Meaning\\|Vector\\|Option\\|Result\\|Self\\)$" @font-lock-builtin-face))
      ((symbol) @font-lock-constant-face
       (:match "^[A-Z][A-Z0-9_]+$" @font-lock-constant-face))
-     (headed head: (symbol) @ethos-ts-declaration-face))
+     (headed head: (symbol) @logos-ts-declaration-face))
 
-   :language 'ethos
+   :language 'logos
    :feature 'reference
    '(((symbol) @font-lock-type-face
       (:match "^[A-Z]" @font-lock-type-face)))))
 
-(defun ethos-ts-mode-install-language-source ()
-  "Register `ethos' in `treesit-language-source-alist'."
+(defun logos-ts-mode-install-language-source ()
+  "Register `logos' in `treesit-language-source-alist'."
   (interactive)
-  (add-to-list 'treesit-language-source-alist ethos-ts-language-source))
+  (add-to-list 'treesit-language-source-alist logos-ts-language-source))
 
 ;;;###autoload
-(define-derived-mode ethos-ts-mode prog-mode "Ethos"
-  "Major mode for Ethos files."
-  (unless (treesit-ready-p 'ethos)
-    (ethos-ts-mode-install-language-source))
-  (when (treesit-ready-p 'ethos)
-    (treesit-parser-create 'ethos)
-    (setq-local treesit-font-lock-settings ethos-ts-mode--font-lock-settings)
+(define-derived-mode logos-ts-mode prog-mode "Logos"
+  "Major mode for Logos files."
+  (unless (treesit-ready-p 'logos)
+    (logos-ts-mode-install-language-source))
+  (when (treesit-ready-p 'logos)
+    (treesit-parser-create 'logos)
+    (setq-local treesit-font-lock-settings logos-ts-mode--font-lock-settings)
     (setq-local treesit-font-lock-feature-list
                 '((comment root)
                   (literal import declaration)
@@ -81,8 +81,8 @@
     (treesit-major-mode-setup)))
 
 ;;;###autoload
-(add-to-list 'auto-mode-alist '("\\.\\(?:ethos\\|logos\\)\\'" . ethos-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.logos\\'" . logos-ts-mode))
 
-(provide 'ethos-ts-mode)
+(provide 'logos-ts-mode)
 
-;;; ethos-ts-mode.el ends here
+;;; logos-ts-mode.el ends here

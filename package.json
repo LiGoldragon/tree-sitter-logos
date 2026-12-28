@@ -1,7 +1,7 @@
 {
-  "name": "tree-sitter-ethos",
-  "version": "0.3.1",
-  "description": "Tree-sitter grammar and editor highlighting support for authored Ethos files",
+  "name": "tree-sitter-logos",
+  "version": "0.4.0",
+  "description": "Tree-sitter grammar and editor highlighting support for authored Logos files",
   "type": "commonjs",
   "main": "bindings/node",
   "files": [
@@ -14,11 +14,11 @@
   "scripts": {
     "generate": "tree-sitter generate",
     "test": "tree-sitter test",
-    "build:wasm": "tree-sitter build --wasm -o tree-sitter-ethos.wasm"
+    "build:wasm": "tree-sitter build --wasm -o tree-sitter-logos.wasm"
   },
   "keywords": [
     "tree-sitter",
-    "ethos",
+    "logos",
     "schema",
     "sema",
     "parser",

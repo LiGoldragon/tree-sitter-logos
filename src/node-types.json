@@ -32,6 +32,10 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -101,6 +105,10 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -141,6 +149,10 @@
         },
         {
           "type": "meaning",
+          "named": true
+        },
+        {
+          "type": "rooted",
           "named": true
         },
         {
@@ -187,6 +199,10 @@
           "named": true
         },
         {
+          "type": "rooted",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -230,6 +246,10 @@
             "named": true
           },
           {
+            "type": "rooted",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           },
@@ -253,6 +273,64 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "symbol",
+            "named": true
+          }
+        ]
+      },
+      "separator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "separator",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "rooted",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "angled",
+            "named": true
+          },
+          {
+            "type": "applied",
+            "named": true
+          },
+          {
+            "type": "braced",
+            "named": true
+          },
+          {
+            "type": "bracketed",
+            "named": true
+          },
+          {
+            "type": "headed",
+            "named": true
+          },
+          {
+            "type": "meaning",
+            "named": true
+          },
+          {
+            "type": "rooted",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
           {
             "type": "symbol",
             "named": true
@@ -307,6 +385,10 @@
         },
         {
           "type": "meaning",
+          "named": true
+        },
+        {
+          "type": "rooted",
           "named": true
         },
         {

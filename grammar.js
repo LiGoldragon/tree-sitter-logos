@@ -1,5 +1,5 @@
 /**
- * @file Tree-sitter grammar for Ethos files, read as ethos-zero reads them:
+ * @file Tree-sitter grammar for Logos files, read as logos-zero reads them:
  * a protos structure whose meaning comes from position.
  * @license MIT
  */
@@ -10,7 +10,7 @@ const opaqueGlyph = /[^()\\]|\\./;
 const parenthesized = (inner) => seq("(", repeat(inner ? choice(opaqueGlyph, inner) : opaqueGlyph), ")");
 
 module.exports = grammar({
-  name: "ethos",
+  name: "logos",
 
   extras: $ => [
     /[\s﻿⁠​]/,
@@ -22,6 +22,7 @@ module.exports = grammar({
 
     _node: $ => choice(
       $.headed,
+      $.rooted,
       $.applied,
       $.braced,
       $.bracketed,
@@ -37,12 +38,16 @@ module.exports = grammar({
       field("separator", $.separator),
       field("body", $._node),
     ),
+    rooted: $ => seq(
+      field("separator", alias(":", $.separator)),
+      field("body", $._node),
+    ),
     applied: $ => seq(
       field("head", $.symbol),
       field("constraints", $.constraints),
     ),
     constraints: $ => seq(token.immediate("<"), repeat($._node), ">"),
-    separator: $ => choice(token.immediate("."), token.immediate("!"), token.immediate(":")),
+    separator: $ => choice(token.immediate("."), token.immediate("!"), token.immediate(prec(1, ":"))),
 
     braced: $ => seq("{", repeat($._node), "}"),
     bracketed: $ => seq("[", repeat($._node), "]"),

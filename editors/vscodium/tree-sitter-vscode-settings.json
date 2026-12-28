@@ -1,8 +1,8 @@
 {
   "tree-sitter-vscode.languageConfigs": [
     {
-      "lang": "ethos",
-      "parser": "${workspaceFolder}/tree-sitter-ethos.wasm",
+      "lang": "logos",
+      "parser": "${workspaceFolder}/tree-sitter-logos.wasm",
       "highlights": "${workspaceFolder}/queries/highlights.scm",
       "folds": "${workspaceFolder}/queries/folds.scm",
       "semanticTokenTypeMappings": {

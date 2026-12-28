@@ -1,4 +1,4 @@
-; Ethos meaning comes from position, so these captures read structure:
+; Logos meaning comes from position, so these captures read structure:
 ; the root's head, declaration heads, capability heads, import paths.
 ; A later pattern overrides an earlier one on the same node.
 

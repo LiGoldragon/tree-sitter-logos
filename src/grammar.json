@@ -1,6 +1,6 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
-  "name": "ethos",
+  "name": "logos",
   "rules": {
     "source_file": {
       "type": "REPEAT",
@@ -15,6 +15,10 @@
         {
           "type": "SYMBOL",
           "name": "headed"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "rooted"
         },
         {
           "type": "SYMBOL",
@@ -91,6 +95,32 @@
         }
       ]
     },
+    "rooted": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "separator",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": ":"
+            },
+            "named": true,
+            "value": "separator"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_node"
+          }
+        }
+      ]
+    },
     "applied": {
       "type": "SEQ",
       "members": [
@@ -155,8 +185,12 @@
         {
           "type": "IMMEDIATE_TOKEN",
           "content": {
-            "type": "STRING",
-            "value": ":"
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": ":"
+            }
           }
         }
       ]
